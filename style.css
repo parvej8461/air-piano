@@ -1,0 +1,132 @@
+:root {
+  --neon: #6cf;
+  --bg: #05060a;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: var(--bg);
+  color: #eef;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  overflow: hidden;
+}
+
+#stage {
+  position: fixed;
+  inset: 0;
+}
+
+#camera, #overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1);
+}
+
+#overlay { pointer-events: none; }
+
+.hidden { display: none !important; }
+
+#hud {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: linear-gradient(to bottom, rgba(0,0,0,.65), rgba(0,0,0,0));
+  pointer-events: none;
+}
+
+#hint {
+  font-size: 14px;
+  color: #cde;
+  text-shadow: 0 1px 2px #000;
+}
+
+#stats {
+  font-size: 13px;
+  color: #9ab;
+  margin-left: auto;
+  text-shadow: 0 1px 2px #000;
+}
+
+#controls {
+  display: flex;
+  gap: 8px;
+  pointer-events: auto;
+}
+
+#controls button {
+  background: rgba(20, 30, 50, .7);
+  color: #dff;
+  border: 1px solid rgba(120, 200, 255, .5);
+  border-radius: 8px;
+  padding: 7px 14px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+#controls button:hover { background: rgba(60, 110, 180, .7); }
+
+#startScreen, #errorScreen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-align: center;
+  background: radial-gradient(ellipse at center, #0b1220 0%, #05060a 75%);
+  padding: 24px;
+  z-index: 10;
+}
+
+#startScreen h1 {
+  font-size: clamp(34px, 7vw, 64px);
+  margin: 0;
+  letter-spacing: 2px;
+  color: #fff;
+  text-shadow: 0 0 24px var(--neon), 0 0 60px rgba(100, 200, 255, .5);
+}
+
+#startScreen .tagline {
+  color: #bcd;
+  margin: 0 0 12px;
+}
+
+#startScreen ol {
+  max-width: 460px;
+  text-align: left;
+  color: #9ab;
+  line-height: 1.7;
+  padding-left: 22px;
+  margin: 0 0 20px;
+}
+
+#startBtn {
+  font-size: 18px;
+  padding: 12px 44px;
+  border-radius: 999px;
+  border: 1px solid var(--neon);
+  background: linear-gradient(180deg, rgba(90,180,255,.35), rgba(40,90,180,.35));
+  color: #fff;
+  cursor: pointer;
+  letter-spacing: 1px;
+}
+
+#startBtn:hover { box-shadow: 0 0 24px rgba(100, 200, 255, .6); }
+
+#startBtn:disabled { opacity: .5; cursor: wait; }
+
+#loadStatus { color: #89a; font-size: 13px; min-height: 18px; }
+
+#errorScreen { color: #faa; font-size: 16px; line-height: 1.6; }

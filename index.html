@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Air Piano — draw strings in the air</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="stage">
+    <video id="camera" autoplay playsinline muted></video>
+    <canvas id="overlay"></canvas>
+
+    <div id="hud" class="hidden">
+      <div id="hint">Pinch thumb + index to draw a string &middot; swipe a fingertip across a string to play it</div>
+      <div id="stats"></div>
+      <div id="controls">
+        <button id="clearBtn" type="button">Clear strings</button>
+        <button id="muteBtn" type="button">Mute</button>
+      </div>
+    </div>
+
+    <div id="startScreen">
+      <h1>Air Piano</h1>
+      <p class="tagline">Draw glowing strings in the air, then pluck them like a harp.</p>
+      <ol>
+        <li>Allow camera access — everything stays on your device</li>
+        <li>Pinch thumb + index together and move to draw a string</li>
+        <li>Release, then swipe any fingertip across a string to play it</li>
+      </ol>
+      <button id="startBtn" type="button">Start</button>
+      <div id="loadStatus"></div>
+    </div>
+
+    <div id="errorScreen" class="hidden"></div>
+  </div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
